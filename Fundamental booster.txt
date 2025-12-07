@@ -1,0 +1,53 @@
+# 📌 Excel Practice Sheet – Functions & Data Analysis
+
+This project contains an Excel practice sheet designed to help learners master **Excel formulas, data analytics, and lookup functions** using real-world datasets.
+
+The file includes **Employees, Sales, and Students data** with step-by-step question blocks and answer sections.
+
+---
+
+## 📂 Datasets Included
+| Dataset | Columns | Skills Practiced |
+|--------|---------|------------------|
+| Employees | Employee ID, Name, Department, Salary, Dates | XLOOKUP, LEFT, FIND, VLOOKUP, INDIRECT |
+| Sales | Sales ID, Product, Region, Salesperson, Amount | VLOOKUP, SUMIFS, MATCH, Flexible Search |
+| Students | Student ID, Marks, Percentages, Grades | COUNTIFS, AVERAGEIFS, XLOOKUP, DATEDIF |
+
+---
+
+## 🟢 Employee Dataset Tasks
+| No. | Task | Formula |
+|-----|------|---------|
+| 1 | Fetch Employee Salary using **XLOOKUP** | `=XLOOKUP(Employee_ID, A:A, D:D)` |
+| 2 | Extract First Name from Full Name | `=LEFT(B2, FIND(" ", B2)-1)` |
+| 3 | Get Employee Salary without sorting using **VLOOKUP FALSE** | `=VLOOKUP(Employee_ID, A:D, 4, FALSE)` |
+| 4 | Dynamically reference a cell using **INDIRECT** | `=INDIRECT(Cell_Reference)` |
+
+---
+
+## 🟢 Sales Dataset Tasks
+| No. | Task | Formula |
+|-----|------|---------|
+| 3 | Retrieve Product Price using VLOOKUP | `=VLOOKUP(Sales_ID, A:F, 4, FALSE)` |
+| 4 | Sum of Laptop Sales in South Region | `=SUMIFS(E:E, B:B,"Laptop", C:C,"South")` |
+| 5 | Retrieve Product Prices based on Product Code | `=XLOOKUP(Product, B:B, D:D)` |
+| 7 | Find the position of a Product in list | `=MATCH(Sales_ID, A:A, 0)` |
+| 8 | Search Salesperson dynamically using **FILTER** | `=FILTER(C:C, A:A = Sales_ID)` |
+
+---
+
+## 🟢 Students Dataset Tasks
+| No. | Task | Formula |
+|-----|------|---------|
+| 2 | Count students scoring above 60 | `=COUNTIFS(H:H, ">60")` |
+| 3 | Count students scoring below 50 in Math | `=COUNTIFS(C:C, "<50")` |
+| 4 | Average of students with percentage above 60 | `=AVERAGEIFS(H:H, H:H, ">60")` |
+| 5 | Fetch student name based on ID | `=XLOOKUP(Student_ID, A:A, B:B)` |
+| 6 | Calculate age from enrollment date | `=DATEDIF(Enrollment_Date, TODAY(), "Y")` |
+
+---
+
+## 🏆 Bonus Task – Top Performing Students
+Extract the list of students with high scores:
+```excel
+=FILTER(A2:H21, H2:H21 > 75)
